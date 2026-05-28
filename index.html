@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Escalar - O Passo a Passo para Vendas Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #121216;
+            --bg-card: #18181f;
+            --accent: #10b981; /* Verde conversão */
+            --accent-glow: rgba(16, 185, 129, 0.15);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #272730;
+            --gold: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Banner de Urgência */
+        .top-bar {
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: #000;
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0 60px 0;
+        }
+
+        .tagline {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* VSL Video Container */
+        .vsl-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 50px var(--accent-glow);
+            aspect-ratio: 16/9;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vsl-container iframe, .vsl-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            border: none;
+        }
+
+        /* Botão de Alta Conversão */
+        .cta-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #000;
+            font-size: 1.25rem;
+            font-weight: 800;
+            padding: 20px 40px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.6);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .cta-subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Seção de Segurança do Topo */
+        .security-badges-top {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .badge-item svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--accent);
+        }
+
+        /* Seção de Conteúdo / O que vai receber */
+        .features-section {
+            background-color: var(--bg-secondary);
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 12px;
+            transition: border 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Seção de Bônus Exclusivos */
+        .bonus-section {
+            padding: 80px 0;
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .bonus-card {
+            background: linear-gradient(180deg, var(--bg-card) 0%, rgba(24, 24, 31, 0.5) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bonus-card::before {
+            content: "BÔNUS GRATUITO";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--gold);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 30px;
+            transform: rotate(45deg);
+        }
+
+        .bonus-val {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .bonus-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .bonus-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Seção de Depoimentos Reais */
+        .testimonials-section {
+            background-color: var(--bg-secondary);
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #3e3e4a;
+            object-fit: cover;
+        }
+
+        .user-details h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .user-details span {
+            font-size: 0.8rem;
+            color: var(--accent);
+            display: block;
+        }
+
+        /* Seção de Garantia */
+        .guarantee-section {
+            padding: 80px 0;
+        }
+
+        .guarantee-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #111115 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .guarantee-badge {
+            flex-shrink: 0;
+        }
+
+        .guarantee-badge img, .guarantee-badge svg {
+            width: 140px;
+            height: 140px;
+        }
+
+        .guarantee-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .guarantee-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Oferta Irresistível e Checkout */
+        .pricing-section {
+            background-color: var(--bg-secondary);
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .pricing-box {
+            background: var(--bg-primary);
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            padding: 50px 30px;
+            max-width: 650px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .pricing-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .pricing-box .original-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .pricing-box .current-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .pricing-box .current-price span {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Div de Segurança no Checkout */
+        .checkout-security {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .security-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .security-logos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .security-logos img {
+            height: 22px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .security-logos img:hover {
+            opacity: 1;
+        }
+
+        .data-protection-notice {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+            line-height: 1.4;
+        }
+
+        /* FAQ (Acordeon Simples) */
+        .faq-section {
+            padding: 80px 0;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.2rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Quando o FAQ estiver ativo via JS simples ou pseudo */
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        /* Rodapé de Confiança */
+        footer {
+            background-color: #050507;
+            border-top: 1px solid var(--border);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .guarantee-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .pricing-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner de Urgência Superior -->
+    <div class="top-bar">
+        ATENÇÃO: Desconto especial de lançamento ativo por tempo limitado.
+    </div>
+
+    <!-- Cabeçalho Simplificado (Mantém o foco no conteúdo) -->
+    <header>
+        <div class="logo">MÉTODO<span>ESCALAR</span></div>
+    </header>
+
+    <!-- Sessão Principal (Hero) -->
+    <section class="hero">
+        <div class="container">
+            <div class="tagline">🔥 Método Exclusivo de Marketing Digital</div>
+            <h1>Descubra o Caminho para Criar sua <span>Estrutura de Vendas Online</span> Sem Precisar Aparecer</h1>
+            <p class="subtitle">Um roteiro prático, validado e direto ao ponto que transforma conhecimento básico em vendas automáticas todos os dias na internet.</p>
+            
+            <!-- Player do Vídeo de Vendas (Substituir link pelo seu player como Vimeo, YouTube ou Panda Video) -->
+            <div class="vsl-container">
+                <!-- Se você usar um player de terceiros, cole o iframe aqui. Exemplo genérico: -->
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0" title="Apresentação do Método" allowfullscreen></iframe>
+            </div>
+
+            <!-- Botão de Chamada para Ação -->
+            <a href="#comprar" class="cta-btn">Quero Acesso Instantâneo Agora</a>
+            
+            <!-- Micro-copys de segurança abaixo do botão -->
+            <div class="cta-subtext">
+                <span>🔒 Compra 100% Segura</span> • 
+                <span>⏱️ Acesso Imediato por E-mail</span> • 
+                <span>🛡️ Garantia de 7 Dias</span>
+            </div>
+
+            <!-- Selos rápidos de segurança para aumentar a conversão inicial -->
+            <div class="security-badges-top">
+                <div class="badge-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    <span>Site Seguro de Alta Criptografia SSL</span>
+                </div>
+                <div class="badge-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <span>Seus Dados Estão Totalmente Protegidos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que você vai aprender -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que você vai dominar no treinamento</h2>
+                <p>O conteúdo prático projetado especificamente para gerar resultados reais</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Mentalidade de Conversão</h3>
+                    <p>Como alinhar seus objetivos e encontrar as maiores brechas lucrativas do mercado atual sem cometer os erros dos iniciantes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Sua Estrutura em Horas</h3>
+                    <p>O exato passo a passo de configuração técnica rápida de páginas de conversão e automações de e-mail e WhatsApp.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Tráfego Altamente Qualificado</h3>
+                    <p>Como atrair clientes ideais prontos para comprar, usando as ferramentas de tráfego pago de forma econômica e eficiente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bônus Exclusivos inclusos -->
+    <section class="bonus-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Seus Bônus Especiais e Gratuitos</h2>
+                <p>Adquirindo hoje, você recebe essas ferramentas prontas para acelerar seus resultados</p>
+            </div>
+            <div class="bonus-grid">
+                <div class="bonus-card">
+                    <span class="bonus-val">Valor Real: R$ 97,00</span>
+                    <h3>Bônus 1: Modelos de Copy de Alta Conversão</h3>
+                    <p>Templates de textos prontos ("copie e cole") para anúncios e páginas que vendem sem parecer que estão vendendo.</p>
+                </div>
+                <div class="bonus-card">
+                    <span class="bonus-val">Valor Real: R$ 147,00</span>
+                    <h3>Bônus 2: Checklist do Lançamento Expresso</h3>
+                    <p>Um mapa de atividades diárias detalhado para você não esquecer nenhum detalhe técnico na hora de subir sua primeira campanha.</p>
+                </div>
+                <div class="bonus-card">
+                    <span class="bonus-val">Valor Real: R$ 197,00</span>
+                    <h3>Bônus 3: Masterclass de Tráfego Orgânico</h3>
+                    <p>Aprenda a atrair seus primeiros clientes qualificados sem gastar um centavo em anúncios nas primeiras semanas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos de Clientes Reais (Foco em Prova Social) -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Resultados Reais de Pessoas Comuns</h2>
+                <p>Veja o que os alunos estão dizendo sobre o método e os resultados obtidos</p>
+            </div>
+            <div class="testimonial-grid">
+                <!-- Depoimento 1 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Sempre tive medo da parte técnica do marketing digital. O curso ensina tudo de forma tão direta que montei minha primeira página em uma única tarde. Recomendo muito!"</p>
+                    <div class="user-info">
+                        <!-- Substituir por fotos reais de alunos -->
+                        <div class="user-img" style="background: #ccc; background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop'); background-size: cover;"></div>
+                        <div class="user-details">
+                            <h4>Mariana Sousa</h4>
+                            <span>Afiliada Profissional</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Depoimento 2 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Os bônus de copy valem muito mais do que os 47 reais cobrados no curso todo. O conteúdo é prático, sem enrolação teórica chata."</p>
+                    <div class="user-info">
+                        <div class="user-img" style="background: #ccc; background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop'); background-size: cover;"></div>
+                        <div class="user-details">
+                            <h4>Rodrigo Lima</h4>
+                            <span>Gestor de Tráfego</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Depoimento 3 -->
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Comecei do absoluto zero e com o checklist consegui configurar tudo rápido. O suporte técnico me ajudou prontamente nas minhas dúvidas."</p>
+                    <div class="user-info">
+                        <div class="user-img" style="background: #ccc; background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop'); background-size: cover;"></div>
+                        <div class="user-details">
+                            <h4>Ana Paula Mendes</h4>
+                            <span>Empreendedora Digital</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garantia Blindada de 7 Dias -->
+    <section class="guarantee-section">
+        <div class="container">
+            <div class="guarantee-box">
+                <div class="guarantee-badge">
+                    <!-- Ícone de Garantia -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 11l2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="guarantee-content">
+                    <h3>Sua Satisfação Garantida ou Seu Dinheiro de Volta</h3>
+                    <p>Nós assumimos todo o risco por você. Você tem 7 dias inteiros para testar o método. Se achar que o conteúdo não é para você ou simplesmente não gostar da didática, basta solicitar o reembolso total dentro do prazo e nós devolveremos 100% do seu dinheiro, sem burocracias ou perguntas difíceis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Oferta e Segurança Total de Dados (Checkout) -->
+    <section id="comprar" class="pricing-section">
+        <div class="container">
+            <div class="pricing-box">
+                <h3>Acesso Completo ao Método Escalar</h3>
+                <span class="original-price">De R$ 197,00 por apenas</span>
+                <div class="current-price">R$ 47,<span>00</span></div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: -10px; margin-bottom: 30px;">Pagamento único. Sem mensalidades ou taxas ocultas.</p>
+                
+                <!-- Link direto do seu Checkout Hotmart, Kiwify, Monetizze, etc. -->
+                <a href="SEU_LINK_DE_CHECKOUT_AQUI" class="cta-btn" style="width: 100%;">Quero Garantir Minha Vaga Agora</a>
+                
+                <!-- Detalhes de Proteção e Segurança de Dados -->
+                <div class="checkout-security">
+                    <div class="security-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                        Ambiente de Pagamento Totalmente Protegido
+                    </div>
+                    <p class="data-protection-notice">
+                        <strong>Segurança de Dados:</strong> Seus dados de pagamento e pessoais são criptografados de ponta a ponta por tecnologia SSL padrão bancário. Nós não armazenamos as informações do seu cartão. O processamento é realizado de forma segura e em total conformidade com as diretrizes da LGPD (Lei Geral de Proteção de Dados).
+                    </p>
+                    <div class="security-logos">
+                        <!-- Ícones de segurança de cartão/pagamento (Placeholder textual/SVG simulado) -->
+                        <span style="font-size: 0.75rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px;">💳 CARTÃO DE CRÉDITO</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px;">⚡ PIX IMEDIATO</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px;">🔒 CERTIFICADO SSL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perguntas Frequentes (FAQ) -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dúvidas Frequentes</h2>
+                <p>Respondemos as perguntas mais comuns de quem está começando</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Como vou receber o acesso ao material?</div>
+                <div class="faq-answer">O acesso é enviado imediatamente após a confirmação do pagamento. Você receberá um e-mail com seus dados de login para a nossa área de membros exclusiva.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Preciso investir muito dinheiro além dos R$ 47?</div>
+                <div class="faq-answer">Não. No método, ensinamos estratégias que podem ser iniciadas sem orçamento adicional para anúncios, além de ensinar como escalar de forma inteligente quando decidir investir em tráfego pago.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">E se eu não gostar ou achar muito difícil?</div>
+                <div class="faq-answer">Você está protegido pela nossa garantia de 7 dias. Basta nos enviar um e-mail para solicitar o cancelamento e estornamos o valor total sem complicações.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Por quanto tempo terei acesso ao treinamento?</div>
+                <div class="faq-answer">Seu acesso ao curso e a todas as futuras atualizações é vitalício. Você pode assistir às aulas no seu próprio ritmo e rever sempre que precisar.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Institucional -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#comprar">Adquirir Agora</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Políticas de Privacidade</a>
+            </div>
+            <p>© 2026 Método Escalar. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; font-size: 0.7rem; color: #555;">Este site não possui afiliação ou patrocínio com o Facebook, Google ou Instagram. Os resultados obtidos dependem exclusivamente da aplicação do conteúdo ensinado.</p>
+        </div>
+    </footer>
+
+    <!-- Script Simples para funcionamento do FAQ -->
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Fecha outros que estejam abertos (opcional)
+                faqItems.forEach(i => {
+                    if (i !== item) i.classList.remove('active');
+                });
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
